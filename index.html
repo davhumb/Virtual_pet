@@ -18,10 +18,52 @@ input[type=range]{width:100%;accent-color:var(--gold)}.row{display:grid;grid-tem
 .time{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}.center{display:flex;flex-direction:column;justify-content:space-between}.center .row{grid-template-columns:1fr 1.4fr}.center output{text-align:right}
 .master{border-top:1px solid var(--line);padding-top:14px}.status{font-size:11px;text-align:center;color:var(--muted);min-height:34px;margin-top:12px}
 .note{font-size:11px;color:var(--muted);text-align:center;margin:18px auto 0;max-width:700px}
-@media(max-width:800px){.mixer{grid-template-columns:1fr 1fr;gap:8px}.center{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1fr 1fr;gap:8px}.center h2{grid-column:1/-1}.center .master{border:0;border-left:1px solid var(--line);padding:0 0 0 12px}.platter{width:min(100%,205px)}}
-@media(max-width:480px){body{padding:9px}.deck,.center{padding:9px}.platter{border-width:5px}.controls button{min-width:0;padding:8px 7px;font-size:11px}.row{grid-template-columns:46px 1fr 32px;gap:5px}}
+
+/* Console paysage : tout reste visible sans défilement */
+html,body{width:100%;height:100%;height:100dvh;overflow:hidden}
+body{padding:8px}
+main{width:100%;max-width:none;height:100%;display:flex;flex-direction:column;min-height:0}
+header{display:flex;align-items:center;justify-content:center;position:relative;margin:0 0 7px;min-height:43px}
+header h1{font-size:clamp(18px,3.2vh,28px)}
+header p{font-size:9px;margin:1px 0}
+.fullscreen-btn{position:absolute;right:4px;top:3px;padding:7px 10px;font-size:10px}
+.mixer{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,19vw) minmax(0,1fr);gap:8px}
+.deck,.center{min-width:0;min-height:0;padding:8px;border-radius:10px;overflow:hidden}
+.deck{display:flex;flex-direction:column;justify-content:space-evenly}
+h2{font-size:12px;margin:0 0 3px}
+.platter-wrap{margin:2px auto 4px;flex:0 1 auto}
+.platter{width:min(24vh,100%,190px);min-width:100px;border-width:5px}
+.label{font-size:9px}
+.file{font-size:10px;margin:3px 0}
+.track{font-size:10px;min-height:14px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.controls{gap:4px;margin:4px 0}
+.controls button{min-width:0;padding:7px 8px;font-size:10px}
+.scratch-toggle{margin:2px 0 4px;padding:7px;font-size:10px}
+.time{font-size:10px}
+input[type=range]{margin:3px 0}
+.row{grid-template-columns:43px 1fr 34px;gap:5px;font-size:10px;margin:4px 0}
+.center{display:flex;flex-direction:column;justify-content:space-around;gap:8px}
+.center h2{margin:0}
+.center .row{grid-template-columns:1fr 1fr}
+.center .master{border-top:1px solid var(--line);padding-top:8px}
+.cross-section{display:flex;flex-direction:column;gap:6px}
+.cross-label{text-align:center;color:var(--gold);font-size:11px;letter-spacing:.14em}
+.cross-pad{height:clamp(78px,17vh,130px);width:100%;position:relative;border:1px solid #747b70;border-radius:10px;background:linear-gradient(90deg,#bd503d 0%,#6b5144 48%,#647e69 100%);box-shadow:inset 0 3px 12px #0009,0 3px 9px #0006;display:flex;align-items:center;padding:0 9px}
+.cross-pad:before{content:"A";position:absolute;left:8px;top:5px;font-size:10px;font-weight:900;color:#fff;text-shadow:0 1px 3px #000}
+.cross-pad:after{content:"B";position:absolute;right:8px;top:5px;font-size:10px;font-weight:900;color:#fff;text-shadow:0 1px 3px #000}
+.cross-pad input{appearance:none;-webkit-appearance:none;position:relative;z-index:1;width:100%;height:100%;margin:0;background:transparent;touch-action:pan-y;cursor:ew-resize}
+.cross-pad input::-webkit-slider-runnable-track{height:100%;background:transparent}
+.cross-pad input::-moz-range-track{height:100%;background:transparent}
+.cross-pad input::-webkit-slider-thumb{-webkit-appearance:none;width:clamp(28px,5vh,42px);height:clamp(28px,5vh,42px);border-radius:8px;background:#eee7d6;border:3px solid #252925;box-shadow:0 2px 7px #0009;margin-top:calc((clamp(28px,5vh,42px) - 100%)/2)}
+.cross-pad input::-moz-range-thumb{width:clamp(28px,5vh,42px);height:clamp(28px,5vh,42px);border-radius:8px;background:#eee7d6;border:3px solid #252925;box-shadow:0 2px 7px #0009}
+.cross-pad output{position:absolute;bottom:4px;left:0;right:0;text-align:center;color:white;font-size:10px;font-weight:800;text-shadow:0 1px 3px #000;pointer-events:none}
+.status{font-size:9px;min-height:24px;margin-top:5px}
+.note{display:none}
+@media (orientation:portrait){body:after{content:"Tourne ton téléphone en paysage pour utiliser les deux platines.";position:fixed;inset:0;z-index:99;background:#171918;color:#eee9d9;display:grid;place-items:center;text-align:center;padding:30px;font-size:20px}}
+@media(max-height:360px){header{min-height:34px;margin-bottom:3px}.platter{width:min(21vh,100%,145px)}.deck,.center{padding:5px}.cross-pad{height:68px}.controls button{padding:5px 6px}}
+
 </style></head><body><main>
-<header><h1>Virtual Pet DJ</h1><p>DUAL DECK · DIRECT AUDIO · TWO TRACKS</p></header>
+<header><div><h1>Virtual Pet DJ</h1><p>DUAL DECK · DIRECT AUDIO · TWO TRACKS</p></div><button id="fullscreenBtn" class="fullscreen-btn" type="button">⛶ PLEIN ÉCRAN</button></header>
 <div class="mixer">
 <section class="deck"><h2>PLATINE A</h2><div class="platter-wrap"><div class="platter" id="platterA"><div class="label">SIDE A</div><div class="spindle"></div></div></div>
 <input class="file" id="fileA" type="file" accept="audio/*"><div class="track" id="nameA">Aucun morceau chargé</div>
@@ -29,7 +71,7 @@ input[type=range]{width:100%;accent-color:var(--gold)}.row{display:grid;grid-tem
 <div class="time"><span id="currentA">00:00</span><span id="durationA">00:00</span></div><input id="seekA" type="range" min="0" max="1000" value="0">
 <div class="row"><label>PITCH</label><input id="pitchA" type="range" min="-8" max="8" value="0" step=".1"><output id="pitchValA">0%</output></div>
 <div class="row"><label>LEVEL</label><input id="levelA" type="range" min="0" max="1" value=".85" step=".01"><output id="levelValA">85%</output></div></section>
-<section class="center"><h2>MIXER</h2><div class="section"><div class="row"><label>CROSSFADE</label><input id="crossfader" type="range" min="0" max="100" value="50"><output id="crossVal">CENTRE</output></div></div>
+<section class="center"><h2>MIXER</h2><div class="section cross-section"><label class="cross-label" for="crossfader">CROSSFADE</label><div class="cross-pad"><input id="crossfader" type="range" min="0" max="100" value="50" aria-label="Crossfader : glisser à gauche ou à droite"><output id="crossVal">CENTRE</output></div></div>
 <div class="section master"><div class="row"><label>MASTER</label><input id="master" type="range" min="0" max="1" value=".8" step=".01"><output id="masterVal">80%</output></div><div class="status" id="status">Charge tes MP3. Le navigateur assure directement leur lecture.</div></div></section>
 <section class="deck"><h2>PLATINE B</h2><div class="platter-wrap"><div class="platter" id="platterB"><div class="label">SIDE B</div><div class="spindle"></div></div></div>
 <input class="file" id="fileB" type="file" accept="audio/*"><div class="track" id="nameB">Aucun morceau chargé</div>
@@ -119,6 +161,14 @@ input[type=range]{width:100%;accent-color:var(--gold)}.row{display:grid;grid-tem
  }
  $("crossfader").addEventListener("input",()=>{if(ctx)mix();else{const x=+$("crossfader").value;$("crossVal").value=x<46?"A":x>54?"B":"CENTRE";}});
  $("master").addEventListener("input",()=>{if(ctx)mix();else $("masterVal").value=Math.round(+$("master").value*100)+"%";});
+ $("fullscreenBtn").addEventListener("click",async()=>{
+  try{
+   if(!document.fullscreenElement){await document.documentElement.requestFullscreen();$("fullscreenBtn").textContent="⛶ QUITTER PLEIN ÉCRAN";}
+   else{await document.exitFullscreen();$("fullscreenBtn").textContent="⛶ PLEIN ÉCRAN";}
+  }catch(e){$("status").textContent="Plein écran non disponible dans ce navigateur.";}
+ });
+ document.addEventListener("fullscreenchange",()=>{$("fullscreenBtn").textContent=document.fullscreenElement?"⛶ QUITTER PLEIN ÉCRAN":"⛶ PLEIN ÉCRAN";});
+
  window.addEventListener("pagehide",()=>{for(const id of ["A","B"])if(decks[id].url)URL.revokeObjectURL(decks[id].url);});
  setInterval(()=>{update("A");update("B");},300);
 })();
