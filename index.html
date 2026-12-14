@@ -8,12 +8,12 @@
 main{max-width:1100px;margin:auto}header{text-align:center;margin:5px 0 20px}h1{font-size:clamp(25px,5vw,38px);letter-spacing:.13em;margin:0}header p{margin:5px;color:var(--muted);font-size:12px;letter-spacing:.18em}
 .mixer{display:grid;grid-template-columns:1fr 240px 1fr;gap:14px}.deck,.center{background:linear-gradient(145deg,#303733,#202522);border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:0 12px 30px #0007}
 h2{margin:0 0 12px;font-size:15px;letter-spacing:.16em;text-align:center;color:var(--gold)}
-.platter-wrap{display:grid;place-items:center;margin:10px auto 15px}.platter{width:min(100%,245px);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 2px,#252827 3px 4px,#101211 5px 6px);border:8px solid #090b0a;box-shadow:0 0 0 3px #62685f,0 8px 18px #000a;display:grid;place-items:center;position:relative}
+.platter-wrap{display:grid;place-items:center;margin:10px auto 15px}.platter{touch-action:none;user-select:none;cursor:grab;width:min(100%,245px);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 2px,#252827 3px 4px,#101211 5px 6px);border:8px solid #090b0a;box-shadow:0 0 0 3px #62685f,0 8px 18px #000a;display:grid;place-items:center;position:relative}
 .label{width:34%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#e8d9ae 0 4%,#b84d38 5% 68%,#762e27 69%);display:grid;place-items:center;color:#201b16;font-size:10px;font-weight:900;border:2px solid #e8d9ae}
-.spindle{position:absolute;width:7px;height:7px;background:#ddd;border-radius:50%}.spinning{animation:spin 1.8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.spindle{position:absolute;width:7px;height:7px;background:#ddd;border-radius:50%}.platter.scratching{cursor:grabbing;box-shadow:0 0 0 3px var(--red),0 8px 18px #000a}.spinning{animation:spin 1.8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .file{display:block;width:100%;font-size:12px;color:var(--muted);margin:8px 0}.track{font-size:12px;color:var(--gold);min-height:18px;text-align:center;overflow-wrap:anywhere}
 button{border:1px solid #666e65;background:#353d37;color:var(--ink);padding:10px 12px;border-radius:7px;font-weight:700;cursor:pointer}button.primary{background:var(--red);border-color:#e47a60;color:#fff}
-.controls{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:10px 0}.controls button{min-width:60px;padding:9px}
+.scratch-toggle{display:block;width:100%;margin:2px 0 10px;font-size:11px;letter-spacing:.08em}.scratch-toggle.active{background:#a84432;border-color:#f18a70;color:#fff}.controls{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:10px 0}.controls button{min-width:60px;padding:9px}
 input[type=range]{width:100%;accent-color:var(--gold)}.row{display:grid;grid-template-columns:60px 1fr 38px;gap:8px;align-items:center;font-size:12px;color:var(--muted);margin:10px 0}
 .time{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}.center{display:flex;flex-direction:column;justify-content:space-between}.center .row{grid-template-columns:1fr 1.4fr}.center output{text-align:right}
 .master{border-top:1px solid var(--line);padding-top:14px}.status{font-size:11px;text-align:center;color:var(--muted);min-height:34px;margin-top:12px}
@@ -25,7 +25,7 @@ input[type=range]{width:100%;accent-color:var(--gold)}.row{display:grid;grid-tem
 <div class="mixer">
 <section class="deck"><h2>PLATINE A</h2><div class="platter-wrap"><div class="platter" id="platterA"><div class="label">SIDE A</div><div class="spindle"></div></div></div>
 <input class="file" id="fileA" type="file" accept="audio/*"><div class="track" id="nameA">Aucun morceau chargé</div>
-<div class="controls"><button class="primary" id="playA">▶ PLAY</button><button id="pauseA">Ⅱ PAUSE</button><button id="stopA">■ STOP</button><button id="cueA">CUE</button></div>
+<div class="controls"><button class="primary" id="playA">▶ PLAY</button><button id="pauseA">Ⅱ PAUSE</button><button id="stopA">■ STOP</button><button id="cueA">CUE</button></div><button class="scratch-toggle" id="scratchA" aria-pressed="false">SCRATCH : OFF</button>
 <div class="time"><span id="currentA">00:00</span><span id="durationA">00:00</span></div><input id="seekA" type="range" min="0" max="1000" value="0">
 <div class="row"><label>PITCH</label><input id="pitchA" type="range" min="-8" max="8" value="0" step=".1"><output id="pitchValA">0%</output></div>
 <div class="row"><label>LEVEL</label><input id="levelA" type="range" min="0" max="1" value=".85" step=".01"><output id="levelValA">85%</output></div></section>
@@ -33,12 +33,12 @@ input[type=range]{width:100%;accent-color:var(--gold)}.row{display:grid;grid-tem
 <div class="section master"><div class="row"><label>MASTER</label><input id="master" type="range" min="0" max="1" value=".8" step=".01"><output id="masterVal">80%</output></div><div class="status" id="status">Charge tes MP3. Le navigateur assure directement leur lecture.</div></div></section>
 <section class="deck"><h2>PLATINE B</h2><div class="platter-wrap"><div class="platter" id="platterB"><div class="label">SIDE B</div><div class="spindle"></div></div></div>
 <input class="file" id="fileB" type="file" accept="audio/*"><div class="track" id="nameB">Aucun morceau chargé</div>
-<div class="controls"><button class="primary" id="playB">▶ PLAY</button><button id="pauseB">Ⅱ PAUSE</button><button id="stopB">■ STOP</button><button id="cueB">CUE</button></div>
+<div class="controls"><button class="primary" id="playB">▶ PLAY</button><button id="pauseB">Ⅱ PAUSE</button><button id="stopB">■ STOP</button><button id="cueB">CUE</button></div><button class="scratch-toggle" id="scratchB" aria-pressed="false">SCRATCH : OFF</button>
 <div class="time"><span id="currentB">00:00</span><span id="durationB">00:00</span></div><input id="seekB" type="range" min="0" max="1000" value="0">
 <div class="row"><label>PITCH</label><input id="pitchB" type="range" min="-8" max="8" value="0" step=".1"><output id="pitchValB">0%</output></div>
 <div class="row"><label>LEVEL</label><input id="levelB" type="range" min="0" max="1" value=".85" step=".01"><output id="levelValB">85%</output></div></section>
 </div>
-<p class="note">Lecture MP3 native du navigateur : pas de décodage AudioBuffer, pas de traitement audio par blocs JavaScript. Le son passe uniquement par les gains du mixeur. Teste d'abord avec un seul morceau, puis les deux.</p>
+<p class="note">SCRATCH EXPÉRIMENTAL : active SCRATCH, lance le morceau, puis fais glisser ton doigt sur le vinyle. Le moteur audio natif reste inchangé ; le geste pilote uniquement la position de lecture.</p>
 </main>
 <script>
 (() => {
@@ -78,12 +78,35 @@ input[type=range]{width:100%;accent-color:var(--gold)}.row{display:grid;grid-tem
  function stop(id){const a=decks[id].audio;a.pause();try{a.currentTime=0;}catch(e){}update(id);}
  for(const id of ["A","B"]){
   const a=new Audio();a.preload="metadata";a.playsInline=true;
-  decks[id]={audio:a,gain:null,url:null,cue:0};
+  decks[id]={audio:a,gain:null,url:null,cue:0,scratch:false,dragging:false};
   $("file"+id).addEventListener("change",e=>{
    const f=e.target.files&&e.target.files[0];if(!f)return;const d=decks[id];pause(id);
    if(d.url)URL.revokeObjectURL(d.url);d.url=URL.createObjectURL(f);a.src=d.url;a.load();d.cue=0;
    $("name"+id).textContent=f.name;$("status").textContent="MP3 chargé sur la platine "+id+".";update(id);
   });
+  $("scratch"+id).addEventListener("click",()=>{
+   const d=decks[id];d.scratch=!d.scratch;
+   $("scratch"+id).classList.toggle("active",d.scratch);
+   $("scratch"+id).setAttribute("aria-pressed",String(d.scratch));
+   $("scratch"+id).textContent="SCRATCH : "+(d.scratch?"ON":"OFF");
+   $("status").textContent=d.scratch?"Scratch activé sur la platine "+id+". Lance le morceau puis fais glisser le vinyle.":"Scratch désactivé sur la platine "+id+".";
+  });
+  const platter=$("platter"+id);
+  platter.addEventListener("pointerdown",e=>{
+   const d=decks[id];if(!d.scratch||!d.url)return;
+   if(a.paused){$("status").textContent="Lance la lecture avant de scratcher.";return;}
+   e.preventDefault();d.dragging=true;d.scratchX=e.clientX;d.scratchTime=a.currentTime;
+   platter.classList.add("scratching");platter.setPointerCapture(e.pointerId);
+  });
+  platter.addEventListener("pointermove",e=>{
+   const d=decks[id];if(!d.dragging)return;
+   const duration=Number.isFinite(a.duration)?a.duration:0;if(!duration)return;
+   const target=d.scratchTime+(e.clientX-d.scratchX)*0.04;
+   try{a.currentTime=Math.max(0,Math.min(duration,target));}catch(err){}
+   update(id);
+  });
+  const endScratch=()=>{const d=decks[id];if(!d.dragging)return;d.dragging=false;platter.classList.remove("scratching");};
+  platter.addEventListener("pointerup",endScratch);platter.addEventListener("pointercancel",endScratch);platter.addEventListener("lostpointercapture",endScratch);
   $("play"+id).addEventListener("click",()=>play(id));
   $("pause"+id).addEventListener("click",()=>pause(id));
   $("stop"+id).addEventListener("click",()=>stop(id));
